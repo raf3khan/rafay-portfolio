@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-13",
+  "updated": "2026-12-01",
   "sample": false,
   "source": "Compiled from company dividend announcements on Saudi Exchange, cross-checked with broker dividend calendars. Prices are the latest close on file and can lag by a few days.",
   "sourceAr": "جُمعت من إعلانات توزيع الأرباح المنشورة على موقع السوق المالية السعودية، ورُوجعت مع تقاويم التوزيعات لدى الوسطاء. الأسعار هي آخر إغلاق متوفر وقد تتأخر بضعة أيام.",
@@ -84,7 +84,8 @@
       "nameAr": "لجام للرياضة",
       "payDate": "2026-11-15",
       "price": 80.05,
-      "annualDps": 3.17
+      "annualDps": 3.17,
+      "period": "Q3 2026"
     },
     {
       "ticker": "1150",
@@ -139,10 +140,11 @@
       "sector": "Transportation",
       "dps": 2.17,
       "recordDate": "2026-11-09",
-      "nameAr": "سال",
+      "nameAr": "سال السعودية للخدمات اللوجستية",
       "payDate": "2026-11-24",
       "price": 169.84,
-      "annualDps": 7.32
+      "annualDps": 7.32,
+      "period": "Q3 2026"
     },
     {
       "ticker": "2050",
@@ -153,7 +155,8 @@
       "nameAr": "مجموعة صافولا",
       "payDate": "2026-11-25",
       "price": 23.6,
-      "annualDps": 2.4
+      "annualDps": 2.4,
+      "period": "H1 2026"
     },
     {
       "ticker": "4163",
@@ -169,7 +172,7 @@
     {
       "ticker": "4703",
       "name": "SEDCO Multi Asset",
-      "sector": "Other",
+      "sector": "Financial Services",
       "dps": 0.12,
       "recordDate": "2026-11-10",
       "nameAr": "سدكو متعدد الأصول",
@@ -202,7 +205,7 @@
       "sector": "Software & Services",
       "dps": 1.0,
       "recordDate": "2026-11-12",
-      "nameAr": "إم آي إس",
+      "nameAr": "المعمر لأنظمة المعلومات",
       "payDate": "2026-11-22",
       "price": 264.71,
       "annualDps": 1.8
@@ -221,7 +224,7 @@
     {
       "ticker": "2320",
       "name": "Albabtain",
-      "sector": "Materials",
+      "sector": "Capital Goods",
       "dps": 0.5,
       "recordDate": "2026-11-15",
       "nameAr": "البابطين",
@@ -264,7 +267,8 @@
       "nameAr": "دراية",
       "payDate": "2026-11-25",
       "price": 20.62,
-      "annualDps": 0.99
+      "annualDps": 0.99,
+      "period": "Q3 2026"
     },
     {
       "ticker": "4190",
@@ -274,7 +278,9 @@
       "recordDate": "2026-11-16",
       "price": 17.91,
       "annualDps": 0.67,
-      "payDate": "2026-11-25"
+      "payDate": "2026-11-25",
+      "nameAr": "جرير للتسويق",
+      "period": "Q3 2026"
     },
     {
       "ticker": "9594",
@@ -300,19 +306,31 @@
       "sector": "Materials",
       "dps": 1.75,
       "recordDate": "2026-11-19",
-      "nameAr": "يو سي آي سي",
+      "nameAr": "المتحدة لصناعات الكرتون",
       "payDate": "2026-12-02",
       "price": 28.04,
-      "annualDps": 1.5
+      "annualDps": 1.5,
+      "period": "9M 2026"
     },
     {
       "ticker": "6014",
       "name": "Alamar",
-      "sector": "Other",
+      "sector": "Consumer Services",
       "dps": 0.6,
       "recordDate": "2026-11-25",
       "price": 46.03,
-      "annualDps": 2.2
+      "annualDps": 2.2,
+      "nameAr": "الآمار الغذائية"
+    },
+    {
+      "ticker": "4191",
+      "name": "Abo Moati",
+      "nameAr": "أبو معطي",
+      "sector": "Retail",
+      "period": "H1 2026/27",
+      "dps": 0.5,
+      "recordDate": "2026-12-01",
+      "payDate": "2026-12-15"
     },
     {
       "ticker": "2288",
@@ -321,16 +339,68 @@
       "dps": 0.05,
       "recordDate": "2026-12-02",
       "price": 6.52,
-      "annualDps": 0.26
+      "annualDps": 0.26,
+      "nameAr": "نفوذ للمنتجات الغذائية",
+      "period": "Q3 2026",
+      "payDate": "2026-12-15"
+    },
+    {
+      "ticker": "4161",
+      "name": "BinDawood",
+      "nameAr": "بن داود القابضة",
+      "sector": "Consumer Staples",
+      "period": "H1 2026",
+      "dps": 0.04,
+      "recordDate": "2026-12-03",
+      "payDate": "2026-12-17"
+    },
+    {
+      "ticker": "4162",
+      "name": "Almunajem",
+      "nameAr": "المنجم للأغذية",
+      "sector": "Consumer Staples",
+      "period": "H2 2026",
+      "dps": 1.0,
+      "recordDate": "2026-12-03",
+      "payDate": "2026-12-15"
+    },
+    {
+      "ticker": "4324",
+      "name": "Banan",
+      "nameAr": "بنان العقارية",
+      "sector": "Real Estate",
+      "period": "H1 2026",
+      "dps": 0.03,
+      "recordDate": "2026-12-03"
+    },
+    {
+      "ticker": "2370",
+      "name": "MESC",
+      "nameAr": "الشرق الأوسط للكابلات المتخصصة",
+      "sector": "Capital Goods",
+      "period": "H2 2026",
+      "dps": 0.6,
+      "recordDate": "2026-12-06"
+    },
+    {
+      "ticker": "4194",
+      "name": "Build Station",
+      "nameAr": "محطة البناء",
+      "sector": "Retail",
+      "period": "Q3 2026",
+      "dps": 0.75,
+      "recordDate": "2026-12-06",
+      "payDate": "2026-12-17"
     },
     {
       "ticker": "4280",
       "name": "Kingdom",
-      "sector": "Other",
+      "sector": "Financial Services",
       "dps": 0.07,
       "recordDate": "2026-12-31",
       "price": 12.64,
-      "annualDps": 0.55
+      "annualDps": 0.55,
+      "nameAr": "المملكة القابضة"
     },
     {
       "ticker": "3040",
@@ -339,7 +409,10 @@
       "dps": 0.8,
       "recordDate": "2027-01-12",
       "price": 43.24,
-      "annualDps": 3.2
+      "annualDps": 3.2,
+      "nameAr": "أسمنت القصيم",
+      "period": "Q3 2026",
+      "payDate": "2027-01-27"
     }
   ]
 }
