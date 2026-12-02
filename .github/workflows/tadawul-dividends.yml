@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Refresh dividend data
-        run: python3 tools/tadawul-dividends/probe_saudiexchange.py; exit 1
+        run: python3 tools/tadawul-dividends/update.py
       - name: Show changes (dry run off main)
         if: github.ref != 'refs/heads/main'
         run: git diff --stat && git diff labs/tadawul-dividends/data/dividends.json | head -200
