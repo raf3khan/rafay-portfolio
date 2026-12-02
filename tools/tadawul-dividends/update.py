@@ -12,6 +12,7 @@ existing name, nameAr, sector or period, skip any dividend whose amount isn't st
 shareholder vote, and stop with an error (writing nothing) if the pages stop parsing.
 """
 import datetime as dt
+import gzip
 import html as htmllib
 import json
 import re
@@ -52,9 +53,16 @@ PENDING_VOTE = re.compile(r"\b(recommend\w*|subject to\b|to vote|will vote|share
 def fetch(url, tries=3):
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en"})
+            req = urllib.request.Request(url, headers={
+                "User-Agent": UA, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+                "Accept-Language": "en", "Accept-Encoding": "gzip"})
             with urllib.request.urlopen(req, timeout=40) as r:
-                return r.read().decode("utf-8", "replace")
+                body = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    body = gzip.decompress(body)
+                if not body:
+                    raise RuntimeError(f"empty response, HTTP {r.status}, headers {dict(r.headers)}")
+                return body.decode("utf-8", "replace")
         except Exception as e:  # network hiccup: retry with backoff
             print(f"fetch failed ({i + 1}/{tries}) {url}: {e}", file=sys.stderr)
             time.sleep(2 ** (i + 1))
