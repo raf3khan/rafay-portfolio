@@ -72,25 +72,44 @@ def parse_companies(page):
     out = {}
     market = None
     sector = None
-    token = re.compile(
-        r'<a rel-mid="(\d+)" role="button">|<span class="head sectorfilterremove_main">([^<]+)</span>'
-        r'|relf-stocksymbol="(\w+)"[^>]*?relf-companyname="([^"]+)"[^>]*?relf-close="([\d.]*)"')
+    token = re.compile(r'<a[^>]*\brel-mid="(\d+)"|<span[^>]*\bclass="head sectorfilterremove_main"[^>]*>([^<]+)</span>'
+                       r'|(<span[^>]*\brelf-stocksymbol="[^"]*"[^>]*>)')
     for m in token.finditer(page):
         if m.group(1):
             market = m.group(1)
         elif m.group(2):
             sector = htmllib.unescape(m.group(2)).strip()
-        elif re.fullmatch(r"\d{4}", m.group(3)):
-            short = htmllib.unescape(m.group(4)).strip()
+        else:
+            a = attrs(m.group(3))
+            if not re.fullmatch(r"\d{4}", a.get("relf-stocksymbol", "")) or not a.get("relf-companyname"):
+                continue
+            short = a["relf-companyname"].strip()
             label = "Nomu" if market == "14" else SECTORS.get(sector, "Other")
-            price = float(m.group(5)) if m.group(5) else 0.0
-            out.setdefault(short.upper(), {"ticker": m.group(3), "name": short, "sector": label, "price": price})
+            try:
+                price = float(a.get("relf-close") or 0)
+            except ValueError:
+                price = 0.0
+            out.setdefault(short.upper(), {"ticker": a["relf-stocksymbol"], "name": short, "sector": label, "price": price})
     return out
 
 
+def attrs(tag):
+    return {k: htmllib.unescape(v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', tag)}
+
+
+def describe(page):
+    """Short fingerprint of a page that failed to parse, for the Action log."""
+    title = re.search(r"<title>(.*?)</title>", page, re.S)
+    return f"{len(page)} bytes, title {text(title.group(1)) if title else '?'!r}, starts {text(page)[:300]!r}"
+
+
 def parse_arabic_names(page):
-    return {m.group(1): htmllib.unescape(m.group(2)).strip()
-            for m in re.finditer(r'relf-stocksymbol="(\d{4})"[^>]*?relf-companyname="([^"]+)"', page)}
+    out = {}
+    for tag in re.findall(r'<span[^>]*\brelf-stocksymbol="\d{4}"[^>]*>', page):
+        a = attrs(tag)
+        if a.get("relf-companyname"):
+            out[a["relf-stocksymbol"]] = a["relf-companyname"].strip()
+    return out
 
 
 def parse_events(partial):
@@ -137,9 +156,10 @@ def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
 
     mdY = f"{today.month}-{today.day}-{today.year}"
-    companies = parse_companies(fetch(f"{BASE}/en/company/calendar/details/marketid/3/{mdY}/home"))
+    page = fetch(f"{BASE}/en/company/calendar/details/marketid/3/{mdY}/home")
+    companies = parse_companies(page)
     if len(companies) < 200:
-        raise RuntimeError(f"Argaam company menu changed: only {len(companies)} companies parsed")
+        raise RuntimeError(f"Argaam company menu changed: only {len(companies)} companies parsed; page: {describe(page)}")
     try:
         names_ar = parse_arabic_names(fetch(f"{BASE}/ar/company/calendar/details/marketid/3/{mdY}/home"))
     except Exception as e:
