@@ -1,17 +1,18 @@
 name: Update Tadawul dividends
 
-# Refreshes labs/tadawul-dividends/data/dividends.json from free public pages. No API keys and no Claude usage.
-# Only ever reads and writes main, so it never adds commits to open pull request branches.
+# Refreshes labs/tadawul-dividends/data/dividends.json from Argaam's free public calendar. No API keys and no Claude usage.
+# Only commits on main. Run by hand on another branch, it is a dry run that prints the changes, so it never adds
+# commits to open pull request branches.
 on:
   schedule:
     - cron: "20 14 * * 0-4" # 17:20 Riyadh, after the Sunday to Thursday close
-  workflow_dispatch: # run by hand from the Actions tab; always updates main
+  workflow_dispatch: # run by hand from the Actions tab; commits only when run on main
 
 permissions:
   contents: write
 
 concurrency:
-  group: tadawul-dividends
+  group: tadawul-dividends-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -20,14 +21,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Refresh dividend data
         run: python3 tools/tadawul-dividends/update.py
+      - name: Show changes (dry run off main)
+        if: github.ref != 'refs/heads/main'
+        run: git diff --stat && git diff labs/tadawul-dividends/data/dividends.json | head -200
       - name: Commit if changed
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
