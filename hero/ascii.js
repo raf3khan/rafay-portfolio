@@ -78,8 +78,8 @@
     side *= this.zoom;
     var ox = this.align === 'right' ? this.w - side : (this.w - side) / 2, oy = this.valign === 'top' ? 0 : this.h - side;
     if (this.zoom > 1) oy = Math.min(0, this.h * 0.5 - this.focus[1] * side);   // cropped in: keep the face near the middle
-    if (this.fit === 'cover') {                    // a wide scene: cover the frame, anchored bottom, aligned as asked
-      var sc = Math.max(this.w / img.width, this.h / img.height), dw = img.width * sc, dh = img.height * sc;
+    if (this.fit === 'cover') {                    // a wide scene: always fit the height so the top (the spire) is never cut;
+      var sc = this.h / img.height, dw = img.width * sc, dh = img.height * sc;   // narrower frames crop the empty left side instead
       ox = this.align === 'right' ? this.w - dw : this.align === 'left' ? 0 : (this.w - dw) / 2; oy = this.h - dh; side = dh;
       this._cover = [ox, oy, dw, dh];
     } else this._cover = null;
@@ -90,7 +90,12 @@
     o.fillStyle = '#000'; o.fillRect(0, 0, nc, nr);
     var sx = ox / this.cw, sy = oy / this.ch, sw = side / this.cw, sh = side / this.ch;
     o.imageSmoothingQuality = 'high';
-    if (this._cover) o.drawImage(img, this._cover[0] / this.cw, this._cover[1] / this.ch, this._cover[2] / this.cw, this._cover[3] / this.ch);
+    if (this._cover) {
+      var C = this._cover;
+      // wider frames: stretch the image's empty left edge (sky, far shore, river) across the gap so the rows run on unbroken
+      if (C[0] > 0) o.drawImage(img, 0, 0, Math.max(1, img.width * 0.02), img.height, 0, C[1] / this.ch, C[0] / this.cw + 1, C[3] / this.ch);
+      o.drawImage(img, C[0] / this.cw, C[1] / this.ch, C[2] / this.cw, C[3] / this.ch);
+    }
     else o.drawImage(img, sx, sy, sw, sh);
     var data = o.getImageData(0, 0, nc, nr).data;
     var L = new Float32Array(nc * nr), FD = new Float32Array(nc * nr).fill(1), i, x, y;
