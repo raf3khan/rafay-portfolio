@@ -357,16 +357,15 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
   .gloss:hover, .chipbtn:hover, .wcard:hover, .pc:hover { transform: none; }
 }
 
-/* ascii skyline: Lower Manhattan drawn in type behind the headline. Ink on light, green glow on dark; the city lights up on hover */
+/* ascii launch: a rocket launch at dusk drawn in type across the whole hero, in the photo's own colours; the scene lights up on hover */
 .hero { position: relative; }
 .hero #city { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; touch-action: pan-y; }
 .hero .col { pointer-events: none; }
 .hero .col > * { pointer-events: auto; position: relative; z-index: 1; }
-.hero .col::before { content: ""; position: absolute; z-index: 0; inset: 0 auto 0 0; width: 64%; background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 62%, transparent); pointer-events: none; }
+.hero .col::before { content: ""; position: absolute; z-index: 0; inset: 0 auto 0 0; width: 60%; background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent); pointer-events: none; }
 @media (max-width: 860px) {
-  .hero #city { height: 230px; bottom: auto; }
-  .hero .col { padding-top: 226px; }
-  .hero .col::before { inset: 170px 0 0 0; width: auto; background: linear-gradient(180deg, transparent, var(--bg) 56px); }
+  /* phones: the scene fills the whole hero too; a soft shade from the bottom keeps the headline readable */
+  .hero .col::before { inset: 0; width: auto; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 45%, transparent) 35%, color-mix(in srgb, var(--bg) 78%, transparent) 100%); }
 }
 </style>
 <script src="/analytics.js" defer></script>
@@ -389,7 +388,7 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
 
 <main id="main">
   <section class="hero band" id="top">
-    <canvas id="city" role="img" aria-label="Lower Manhattan skyline across the water, drawn in text characters"></canvas>
+    <canvas id="city" role="img" aria-label="A rocket launch arcing over the coast at dusk, drawn in text characters"></canvas>
     <div class="col">
       <p class="who" aria-hidden="true"><b>&gt;</b> whoami</p>
       <h1 class="hello">Hey! I'm Rafay Khan <span class="pf"><img src="rafay.jpg" alt="Portrait of Rafay Khan" width="400" height="400"><i></i></span><br>I build AI enabled products that people trust with their <span class="nw">money<svg class="cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg></span></h1>
@@ -623,7 +622,7 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
 
 <footer>
   <div class="band"><div class="col"><div class="tick"><canvas id="ticker" aria-hidden="true"></canvas><span class="sym" aria-hidden="true"><b id="tk-px">100.00</b> <i id="tk-ch">+0.00%</i></span></div></div></div>
-  <div class="fine"><div class="col"><span>© <span id="year">2026</span> Rafay Khan · Riyadh</span><span aria-hidden="true">·</span><a href="/privacy/">Privacy policy</a><span aria-hidden="true">·</span><a class="credit" href="https://unsplash.com/photos/a-large-body-of-water-with-a-city-in-the-background-NgqmwTZG2hU" target="_blank" rel="noopener">Skyline photo: Felipe Barradas on Unsplash</a></div></div>
+  <div class="fine"><div class="col"><span>© <span id="year">2026</span> Rafay Khan · Riyadh</span><span aria-hidden="true">·</span><a href="/privacy/">Privacy policy</a><span aria-hidden="true">·</span><a class="credit" href="https://unsplash.com/@spacex" target="_blank" rel="noopener">Launch photo: SpaceX</a></div></div>
 </footer>
 
 <script src="/vendor/lenis.min.js"></script>
@@ -732,7 +731,7 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
     })();
   })();
 
-  // ascii skyline: Lower Manhattan in type; the whole city lights up under the cursor (or a finger)
+  // ascii launch: the rocket launch in type, in the photo's colours; the whole scene lights up under the cursor (or a finger)
   (function () {
     var cv = document.getElementById('city'); if (!cv || !cv.getContext) return;
     var root = document.documentElement, mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -740,10 +739,11 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
     // starts once the page has loaded and gone idle, so the headline and first paint never wait on it
     function start() {
     if (!window.AsciiPortrait) return;
-    var im = new Image(); im.src = '/hero/nyc-skyline.webp';
-    Promise.all([im.decode(), document.fonts.load('500 10px "Geist Mono"')]).then(function () {
+    var im = new Image(); im.src = '/hero/launch-density.webp';
+    var co = new Image(); co.src = '/hero/launch-color.webp';
+    Promise.all([im.decode(), co.decode(), document.fonts.load('500 10px "Geist Mono"')]).then(function () {
       var mob = innerWidth <= 860;
-      var ap = new AsciiPortrait(cv, { image: im, palette: pal(), mode: 'whole', fit: 'cover', align: 'right', fontSize: mob ? 5 : 8, contrast: 2.5, detail: 0.3, transparent: true, reduce: reduce, intro: false });
+      var ap = new AsciiPortrait(cv, { image: im, colorImage: co, palette: pal(), mode: 'whole', fit: 'cover', align: 'right', fontSize: mob ? 6 : 8, contrast: 2.5, detail: 0.3, transparent: true, reduce: reduce, intro: false });
       function re() { ap.setPalette(pal()); }
       if (mq.addEventListener) mq.addEventListener('change', re);
       new MutationObserver(re).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
