@@ -18,6 +18,7 @@
     opts = opts || {};
     this.cv = canvas; this.ctx = canvas.getContext('2d');
     this.img = opts.image;
+    this.colorImg = opts.colorImage || null;    // optional: a colour copy of the scene, so each glyph keeps the photo's own colour
     this.palette = PALETTES[opts.palette] || PALETTES.green;
     this.mode = opts.mode || 'spot';           // 'spot' or 'whole'
     this.fontSize = opts.fontSize || 10;        // css px per glyph row
@@ -25,6 +26,7 @@
     this.valign = opts.valign || 'bottom';
     this.zoom = opts.zoom || 1;
     this.fit = opts.fit || 'square';         // 'square' (portrait) or 'cover' (a scene that fills the frame)              // >1 crops in on the face   // 'bottom' (shoulders sit on the edge) or 'top'
+    this.focusX = opts.focusX != null ? opts.focusX : null;   // fit the height and centre this share of the image width (phones: keep the trail in view)
     this.align = opts.align || 'center';        // where the photo sits when the canvas is wider: 'center' | 'right'
     this.fill = opts.fill !== false;
     this.detail = opts.detail != null ? opts.detail : 0.5;
@@ -81,6 +83,7 @@
     if (this.fit === 'cover') {                    // a wide scene: always fit the height so the top (the spire) is never cut;
       var sc = this.h / img.height, dw = img.width * sc, dh = img.height * sc;   // narrower frames crop the empty left side instead
       ox = this.align === 'right' ? this.w - dw : this.align === 'left' ? 0 : (this.w - dw) / 2; oy = this.h - dh; side = dh;
+      if (this.focusX != null && dw > this.w) ox = Math.min(0, Math.max(this.w - dw, this.w / 2 - this.focusX * dw));
       this._cover = [ox, oy, dw, dh];
     } else this._cover = null;
     this.photo = { x: ox, y: oy, s: side };
@@ -98,6 +101,23 @@
     }
     else o.drawImage(img, sx, sy, sw, sh);
     var data = o.getImageData(0, 0, nc, nr).data;
+    this.rgbq = null;
+    if (this.colorImg) {                        // same placement as the brightness map; each cell keeps the photo's hue and saturation (24 x 4 bins)
+      var oc = document.createElement('canvas'); oc.width = nc; oc.height = nr;
+      var o2 = oc.getContext('2d'), ci = this.colorImg, C2 = this._cover;
+      o2.imageSmoothingQuality = 'high';
+      if (C2) {
+        if (C2[0] > 0) o2.drawImage(ci, 0, 0, Math.max(1, ci.width * 0.02), ci.height, 0, C2[1] / this.ch, C2[0] / this.cw + 1, C2[3] / this.ch);
+        o2.drawImage(ci, C2[0] / this.cw, C2[1] / this.ch, C2[2] / this.cw, C2[3] / this.ch);
+      } else o2.drawImage(ci, sx, sy, sw, sh);
+      var cd = o2.getImageData(0, 0, nc, nr).data, q = new Uint8Array(nc * nr);
+      for (var qi = 0; qi < nc * nr; qi++) {
+        var R0 = cd[qi * 4] / 255, G0 = cd[qi * 4 + 1] / 255, B0 = cd[qi * 4 + 2] / 255, mx = Math.max(R0, G0, B0), mn = Math.min(R0, G0, B0), dl = mx - mn, hu = 0;
+        if (dl > 0) hu = mx === R0 ? ((G0 - B0) / dl + 6) % 6 : mx === G0 ? (B0 - R0) / dl + 2 : (R0 - G0) / dl + 4;
+        q[qi] = Math.min(23, (hu / 6 * 24) | 0) * 4 + Math.min(3, ((mx > 0 ? dl / mx : 0) * 4) | 0);
+      }
+      this.rgbq = q;
+    }
     var L = new Float32Array(nc * nr), FD = new Float32Array(nc * nr).fill(1), i, x, y;
     for (i = 0; i < nc * nr; i++) L[i] = (0.2126 * data[i * 4] + 0.7152 * data[i * 4 + 1] + 0.0722 * data[i * 4 + 2]) / 255;
     // field outside the photo: the photo's own backdrop tone, with a slow falloff so it never looks pasted on
@@ -183,6 +203,17 @@
     requestAnimationFrame(f);
   };
 
+  AsciiPortrait.prototype._rgb = function (q, lv, on) {
+    // hue and saturation come from the photo; brightness comes from the glyph's density, so the scene keeps its contrast
+    var t = lv / 3, h = ((q >> 2) + 0.5) / 24, sat = Math.min(1, ((q & 3) + 0.5) / 4 * 1.35), v, a;
+    if (this.palette.light) { sat = Math.min(1, sat * 1.5); v = 0.6 - 0.22 * t - on * 0.08; a = 0.65 + 0.35 * t; }
+    else { v = Math.min(1, 0.55 + 0.45 * t + on * 0.2); a = Math.min(1, 0.6 + 0.4 * t + on * 0.2); }
+    var i = (h * 6) | 0, f = h * 6 - i, P = v * (1 - sat), Q = v * (1 - f * sat), T = v * (1 - (1 - f) * sat), r, g, b;
+    switch (i % 6) { case 0: r = v; g = T; b = P; break; case 1: r = Q; g = v; b = P; break; case 2: r = P; g = v; b = T; break;
+      case 3: r = P; g = Q; b = v; break; case 4: r = T; g = P; b = v; break; default: r = v; g = P; b = Q; }
+    return 'rgba(' + (r * 255 | 0) + ',' + (g * 255 | 0) + ',' + (b * 255 | 0) + ',' + a.toFixed(2) + ')';
+  };
+
   AsciiPortrait.prototype._font = function () { return '500 ' + this.fontSize + 'px ' + this.font; };
 
   AsciiPortrait.prototype._glyph = function (i) {
@@ -196,7 +227,7 @@
     for (var j = 0; j < cells.length; j++) {
       var i = cells[j], x = (i % nc) * cw, y = ((i / nc) | 0) * ch, g = this._glyph(i);
       if (this.transparent) ctx.clearRect(x, y, cw, ch); else { ctx.fillStyle = this._bg; ctx.fillRect(x, y, cw, ch); }
-      if (g[0] >= 1) { ctx.fillStyle = this.cols32[g[1]]; ctx.fillText(RAMP[g[0]], x + cw / 2, y + ch / 2); }
+      if (g[0] >= 1) { ctx.fillStyle = this.rgbq ? this._rgb(this.rgbq[i], Math.min(3, (this.base[i] * 4) | 0), 0) : this.cols32[g[1]]; ctx.fillText(RAMP[g[0]], x + cw / 2, y + ch / 2); }
     }
   };
 
@@ -214,7 +245,8 @@
     var introRow = this.intro * (nr + 12);
     var buckets = this._b || (this._b = []), b, k;
     for (k = 0; k < 64; k++) { if (!buckets[k]) buckets[k] = []; buckets[k].length = 0; }
-    var hot = this.hot32;
+    var hot = this.hot32, rgbq = this.rgbq, cb = rgbq ? (this._cb || (this._cb = {})) : null;
+    if (cb) for (k in cb) cb[k].length = 0;
     for (var y = 0; y < nr; y++) {
       var reveal = introRow - y; if (reveal <= 0) continue;
       var rv = Math.min(1, reveal / 12), py = y * ch + ch * 0.5, dy2 = (py - p.y) * (py - p.y);
@@ -227,6 +259,7 @@
         if (vc > 1) vc = 1; if (vg > 1) vg = 1;
         var gi = Math.round(vg * 0.92 * R + (jit[i] - 0.5) * 3.2);
         if (gi < 1) continue; if (gi > R) gi = R;
+        if (cb) { var ck = rgbq[i] * 4 + Math.min(3, (vc * 4) | 0); (cb[ck] || (cb[ck] = [])).push(i, gi); continue; }
         b = Math.min(31, (vc * 31) | 0);
         // on light paper the light shows as the accent colour, stippled in by a fixed per-cell threshold
         if (hot && boost * 2.6 > ((i * 7919) % 97) / 97) b += 32;
@@ -234,16 +267,22 @@
       }
     }
     ctx.font = this._font(); ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    if (cb) for (k in cb) {                     // photo colours: lifted on dark so the night sky still reads, kept deep on paper
+      var cl = cb[k]; if (!cl.length) continue;
+      ctx.fillStyle = this._rgb(k >> 2, k & 3, on);
+      for (var cj = 0; cj < cl.length; cj += 2) { var cc = cl[cj]; ctx.fillText(RAMP[cl[cj + 1]], (cc % nc) * cw + cw / 2, ((cc / nc) | 0) * ch + ch / 2); }
+    }
     for (k = 0; k < 64; k++) {
       var list = buckets[k]; if (!list.length) continue;
       ctx.fillStyle = k < 32 ? this.cols32[k] : hot[k - 32];
       for (var j = 0; j < list.length; j += 2) { var c = list[j]; ctx.fillText(RAMP[list[j + 1]], (c % nc) * cw + cw / 2, ((c / nc) | 0) * ch + ch / 2); }
     }
     // soft bloom under the pointer, so the light feels like it spills off the glyphs
-    if (on > 0.01 && !P.light) {
+    if (on > 0.01 && !P.light && (!rgbq || spot)) {
+      var glow = rgbq ? '255,170,90' : P.glow;      // photo colours: a warm light, like the engine flame
       ctx.globalCompositeOperation = 'lighter';
       var gr = spot ? ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 1.3) : ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, Math.max(w, h) * 0.7);
-      gr.addColorStop(0, 'rgba(' + P.glow + ',' + (0.16 * on).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + P.glow + ',0)');
+      gr.addColorStop(0, 'rgba(' + glow + ',' + (0.16 * on).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + glow + ',0)');
       ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'source-over';
     }
