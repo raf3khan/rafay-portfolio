@@ -26,7 +26,7 @@
     this.valign = opts.valign || 'bottom';
     this.zoom = opts.zoom || 1;
     this.fit = opts.fit || 'square';         // 'square' (portrait) or 'cover' (a scene that fills the frame)              // >1 crops in on the face   // 'bottom' (shoulders sit on the edge) or 'top'
-    this.frame = opts.frame || null;            // [x0, x1]: share of the image width to fit across the canvas, top aligned (phones); below it stays a quiet field
+    this.focusX = opts.focusX != null ? opts.focusX : null;   // fit the height and centre this share of the image width (phones: keep the trail in view)
     this.align = opts.align || 'center';        // where the photo sits when the canvas is wider: 'center' | 'right'
     this.fill = opts.fill !== false;
     this.detail = opts.detail != null ? opts.detail : 0.5;
@@ -83,7 +83,7 @@
     if (this.fit === 'cover') {                    // a wide scene: always fit the height so the top (the spire) is never cut;
       var sc = this.h / img.height, dw = img.width * sc, dh = img.height * sc;   // narrower frames crop the empty left side instead
       ox = this.align === 'right' ? this.w - dw : this.align === 'left' ? 0 : (this.w - dw) / 2; oy = this.h - dh; side = dh;
-      if (this.frame) { sc = this.w / ((this.frame[1] - this.frame[0]) * img.width); dw = img.width * sc; dh = img.height * sc; ox = -this.frame[0] * dw; oy = 0; side = dh; }
+      if (this.focusX != null && dw > this.w) ox = Math.min(0, Math.max(this.w - dw, this.w / 2 - this.focusX * dw));
       this._cover = [ox, oy, dw, dh];
     } else this._cover = null;
     this.photo = { x: ox, y: oy, s: side };
