@@ -26,6 +26,7 @@
     this.valign = opts.valign || 'bottom';
     this.zoom = opts.zoom || 1;
     this.fit = opts.fit || 'square';         // 'square' (portrait) or 'cover' (a scene that fills the frame)              // >1 crops in on the face   // 'bottom' (shoulders sit on the edge) or 'top'
+    this.frame = opts.frame || null;            // [x0, x1]: share of the image width to fit across the canvas, top aligned (phones); below it stays a quiet field
     this.align = opts.align || 'center';        // where the photo sits when the canvas is wider: 'center' | 'right'
     this.fill = opts.fill !== false;
     this.detail = opts.detail != null ? opts.detail : 0.5;
@@ -82,6 +83,7 @@
     if (this.fit === 'cover') {                    // a wide scene: always fit the height so the top (the spire) is never cut;
       var sc = this.h / img.height, dw = img.width * sc, dh = img.height * sc;   // narrower frames crop the empty left side instead
       ox = this.align === 'right' ? this.w - dw : this.align === 'left' ? 0 : (this.w - dw) / 2; oy = this.h - dh; side = dh;
+      if (this.frame) { sc = this.w / ((this.frame[1] - this.frame[0]) * img.width); dw = img.width * sc; dh = img.height * sc; ox = -this.frame[0] * dw; oy = 0; side = dh; }
       this._cover = [ox, oy, dw, dh];
     } else this._cover = null;
     this.photo = { x: ox, y: oy, s: side };
@@ -276,10 +278,11 @@
       for (var j = 0; j < list.length; j += 2) { var c = list[j]; ctx.fillText(RAMP[list[j + 1]], (c % nc) * cw + cw / 2, ((c / nc) | 0) * ch + ch / 2); }
     }
     // soft bloom under the pointer, so the light feels like it spills off the glyphs
-    if (on > 0.01 && !P.light && !rgbq) {
+    if (on > 0.01 && !P.light && (!rgbq || spot)) {
+      var glow = rgbq ? '255,170,90' : P.glow;      // photo colours: a warm light, like the engine flame
       ctx.globalCompositeOperation = 'lighter';
       var gr = spot ? ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 1.3) : ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, Math.max(w, h) * 0.7);
-      gr.addColorStop(0, 'rgba(' + P.glow + ',' + (0.16 * on).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + P.glow + ',0)');
+      gr.addColorStop(0, 'rgba(' + glow + ',' + (0.16 * on).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + glow + ',0)');
       ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'source-over';
     }

@@ -365,7 +365,9 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
 .hero .col::before { content: ""; position: absolute; z-index: 0; inset: 0 auto 0 0; width: 60%; background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent); pointer-events: none; }
 @media (max-width: 860px) {
   /* phones: the scene fills the whole hero too; a soft shade from the bottom keeps the headline readable */
-  .hero .col::before { inset: 0; width: auto; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 45%, transparent) 35%, color-mix(in srgb, var(--bg) 78%, transparent) 100%); }
+  /* the arc, apex to launch pad, fills the top of the screen; the headline starts where the launch pad glows */
+  .hero .col { padding-top: 300px; }
+  .hero .col::before { inset: 0; width: auto; background: linear-gradient(180deg, transparent 0, transparent 250px, color-mix(in srgb, var(--bg) 70%, transparent) 330px, color-mix(in srgb, var(--bg) 85%, transparent) 100%); }
 }
 </style>
 <script src="/analytics.js" defer></script>
@@ -743,7 +745,7 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
     var co = new Image(); co.src = '/hero/launch-color.webp';
     Promise.all([im.decode(), co.decode(), document.fonts.load('500 10px "Geist Mono"')]).then(function () {
       var mob = innerWidth <= 860;
-      var ap = new AsciiPortrait(cv, { image: im, colorImage: co, palette: pal(), mode: 'whole', fit: 'cover', align: 'right', fontSize: mob ? 6 : 8, contrast: 2.5, detail: 0.3, transparent: true, reduce: reduce, intro: false });
+      var ap = new AsciiPortrait(cv, { image: im, colorImage: co, palette: pal(), mode: 'spot', fit: 'cover', align: 'right', frame: mob ? [0.36, 0.95] : null, fontSize: mob ? 5 : 8, contrast: 2.5, detail: 0.3, transparent: true, reduce: reduce, intro: false });
       function re() { ap.setPalette(pal()); }
       if (mq.addEventListener) mq.addEventListener('change', re);
       new MutationObserver(re).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
