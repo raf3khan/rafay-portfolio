@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Home page share card (og/home.png): the live ASCII rocket hero on the right, who Rafay is and three proof points on the left.
+     Rendered by make-og.js from the repo root server (needs /fonts and /hero). -->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+html,body{margin:0}
+body{width:1200px;height:630px;position:relative;overflow:hidden;background-color:#131313;background-image:linear-gradient(#1c1c1c 1px,transparent 1px),linear-gradient(90deg,#1c1c1c 1px,transparent 1px);background-size:16px 16px;font-family:Geist,system-ui,sans-serif;color:#f4f4f4;-webkit-font-smoothing:antialiased}
+canvas{position:absolute;inset:0;width:1200px;height:630px}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,#131313 0,rgba(19,19,19,.94) 48%,rgba(19,19,19,.35) 66%,rgba(19,19,19,0) 80%)}
+.c{position:absolute;left:64px;top:56px;bottom:52px;width:820px;display:flex;flex-direction:column}
+.k{font:500 22px "Geist Mono",monospace;color:#30d158}
+.who{display:flex;align-items:center;gap:18px;margin-top:22px}
+.pf{position:relative;width:64px;height:64px}
+.pf img{width:64px;height:64px;border-radius:14px;border:2px solid #313131;display:block;object-fit:cover}
+.pf i{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:#30d158;border:3px solid #131313}
+.nm{font:600 34px/1.1 Geist,sans-serif;letter-spacing:-.01em}
+.role{font:400 21px/1.3 Geist,sans-serif;color:#a3a3a3;margin-top:4px}
+h1{font:500 62px/1.04 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:30px 0 0}
+h1 em{font-style:normal;color:#30d158}
+.p{margin-top:auto;display:flex;gap:12px;align-items:stretch}
+.s{flex:none;background:rgba(31,31,31,.92);border:1px solid #313131;border-radius:14px;padding:14px 20px;min-width:0}
+.s b{display:block;font:500 28px/1.1 "Geist Mono",monospace;color:#f4f4f4;letter-spacing:-.02em}
+.s span{display:block;font:400 17px/1.3 Geist,sans-serif;color:#a3a3a3;margin-top:6px;white-space:nowrap}
+.u{position:absolute;right:56px;bottom:52px;font:500 22px "Geist Mono",monospace;color:#f4f4f4;background:rgba(19,19,19,.8);padding:6px 10px;border-radius:8px}
+</style></head>
+<body>
+<canvas id="cv"></canvas><div class="fade"></div>
+<div class="c">
+  <div class="k">&gt; whoami</div>
+  <div class="who"><span class="pf"><img src="/rafay.jpg" alt=""><i></i></span>
+    <div><div class="nm">Rafay Khan</div><div class="role">Senior product manager · AI in financial services</div></div></div>
+  <h1>I build AI enabled products that people trust with their <em>money</em></h1>
+  <div class="p">
+    <div class="s"><b>GenAI</b><span>Credit underwriting, Bank Albilad</span></div>
+    <div class="s"><b>$16B/yr</b><span>Trades, ANB Capital app</span></div>
+    <div class="s"><b>1st</b><span>Supply chain finance to market</span></div>
+  </div>
+</div>
+<div class="u">rafkhan.com</div>
+<script src="/hero/ascii.js"></script>
+<script>
+const im=new Image();im.src='/hero/launch-density.webp';const co=new Image();co.src='/hero/launch-color.webp';
+Promise.all([im.decode(),co.decode(),document.fonts.load('500 10px "Geist Mono"')]).then(()=>{
+  new AsciiPortrait(document.getElementById('cv'),{image:im,colorImage:co,palette:'green',mode:'spot',fit:'cover',align:'right',fontSize:8,contrast:2.5,detail:0.3,transparent:true,reduce:false,intro:true});
+  setTimeout(()=>document.body.dataset.ready=1,4000);
+});
+</script>
+</body></html>

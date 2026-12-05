@@ -29,7 +29,7 @@ The language button should also write `?lang=` into the address bar (see the div
 `og:image` = `https://rafkhan.com/og/<tool>.png` with width 1200 and height 630, `og:image:alt`,
 `og:locale` (plus `og:locale:alternate` = `ar_SA` if bilingual), and `twitter:card` = `summary_large_image`.
 
-Make the image: add an entry for `<tool>` to `tools/seo/og-cards.json`, run `node tools/seo/make-og.js`,
+Make the image: add an entry for `<tool>` to `tools/seo/og-cards.json`, run `node tools/seo/make-og.js`, (the script serves the repo itself; the home card lives in `og-home.html`; after changing an image, bump `?v=` on its `og:image` so LinkedIn refetches it)
 commit `og/<tool>.png`.
 
 ## 5. Structured data (JSON-LD)
