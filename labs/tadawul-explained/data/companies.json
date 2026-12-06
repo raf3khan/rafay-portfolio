@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-06",
   "source": "Prices and ratios from StockAnalysis (delayed quotes). Announcements from company filings as listed by StockAnalysis and Argaam. Plain-language summaries written with AI from these figures and checked by hand.",
   "sourceAr": "الأسعار والنسب من موقع StockAnalysis (أسعار متأخرة). الإعلانات من إفصاحات الشركات كما يعرضها StockAnalysis وأرقام. الملخصات المبسطة مكتوبة بالذكاء الاصطناعي من هذه الأرقام ومراجعة يدويًا.",
   "companies": [
@@ -64,23 +64,23 @@
         "الراجحي"
       ],
       "sector": "Banks",
-      "asOf": "2026-11-26",
-      "price": 60.5,
+      "asOf": "2026-12-03",
+      "price": 61.75,
       "low52": 57.65,
       "high52": 73.4,
-      "marketCap": 363.0,
-      "pe": 14.16,
+      "marketCap": 370.5,
+      "pe": 14.45,
       "dps": 3.01,
-      "yield": 4.98,
+      "yield": 4.87,
       "netIncome": 25.64,
       "niChange": 13.8,
       "summary": [
         "Al Rajhi is one of the world's largest Islamic banks, with millions of individual customers across Saudi Arabia. Most of its income comes from home and personal financing.",
-        "Profit over the last twelve months was up about 14% on the year before. The share price is in the lower third of its range for the past year, and the dividend is about 5.0% a year."
+        "Profit over the last twelve months was up about 14% on the year before. The share price is in the lower third of its range for the past year, and the dividend is about 4.9% a year."
       ],
       "summaryAr": [
         "مصرف الراجحي من أكبر المصارف الإسلامية في العالم، ولديه ملايين العملاء الأفراد في المملكة. يأتي أغلب دخله من التمويل العقاري والشخصي.",
-        "ارتفع الربح في آخر اثني عشر شهرًا بنحو 14% عن العام السابق. سعر السهم في الثلث الأدنى من نطاقه خلال العام الماضي، وعائد التوزيعات نحو 5.0% سنويًا."
+        "ارتفع الربح في آخر اثني عشر شهرًا بنحو 14% عن العام السابق. سعر السهم في الثلث الأدنى من نطاقه خلال العام الماضي، وعائد التوزيعات نحو 4.9% سنويًا."
       ],
       "events": [
         {
