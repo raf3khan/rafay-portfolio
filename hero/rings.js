@@ -1,0 +1,178 @@
+/* Light rings: a long-exposure field of light rings orbiting a glowing chart of particles.
+   Drawn in code (no images). new LightRings(canvas, { theme: 'dark'|'light', reduce, cx, cy })
+   No dependencies. Pauses when off screen or the tab is hidden. */
+(function () {
+  'use strict';
+  function rnd(s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+  // colour by distance from the centre (0..1): warm core, red band, white band, blue field
+  var BANDS = [
+    [0.00, [255, 236, 200]], [0.05, [255, 190, 110]], [0.09, [255, 120, 60]], [0.13, [240, 45, 35]],
+    [0.20, [225, 30, 40]], [0.24, [250, 245, 240]], [0.30, [235, 240, 255]], [0.34, [90, 140, 255]],
+    [0.46, [60, 100, 230]], [0.62, [70, 90, 190]], [1.00, [60, 70, 150]]
+  ];
+  var BANDS_LIGHT = [
+    [0.00, [190, 110, 20]], [0.05, [215, 110, 30]], [0.09, [220, 80, 30]], [0.13, [205, 35, 30]],
+    [0.20, [190, 25, 35]], [0.24, [40, 45, 60]], [0.30, [30, 40, 70]], [0.34, [40, 90, 210]],
+    [0.46, [35, 75, 190]], [0.62, [50, 70, 160]], [1.00, [80, 90, 150]]
+  ];
+  function band(t, B) {
+    for (var i = 1; i < B.length; i++) if (t <= B[i][0]) {
+      var a = B[i - 1], b = B[i], k = (t - a[0]) / (b[0] - a[0]);
+      return [0, 1, 2].map(function (j) { return Math.round(a[1][j] + (b[1][j] - a[1][j]) * k); });
+    }
+    return B[B.length - 1][1];
+  }
+  var SPARK = [[255, 255, 255], [255, 200, 120], [255, 110, 70], [140, 180, 255], [120, 230, 160]];
+  var SPARK_LIGHT = [[30, 35, 50], [200, 110, 20], [205, 50, 35], [40, 90, 210], [20, 150, 80]];
+
+  function LightRings(cv, o) {
+    o = o || {};
+    this.cv = cv; this.ctx = cv.getContext('2d');
+    this.theme = o.theme || 'dark'; this.reduce = !!o.reduce;
+    this.ocx = o.cx == null ? 0.68 : o.cx; this.ocy = o.cy == null ? 0.78 : o.cy;
+    this.mobile = !!o.mobile;
+    this.speed = 1; this.target = 1; this.t = 0; this.last = 0; this.running = false; this.visible = true;
+    var self = this;
+    this._frame = function (ts) { self.frame(ts); };
+    this.resize();
+    if (window.ResizeObserver) new ResizeObserver(function () { self.resize(); }).observe(cv);
+    else addEventListener('resize', function () { self.resize(); });
+    // hover or touch: the rings spin up, like a longer exposure
+    cv.addEventListener('pointerenter', function () { self.target = 3.2; self.kick(); });
+    cv.addEventListener('pointerleave', function () { self.target = 1; });
+    cv.addEventListener('pointerdown', function () { self.target = 3.2; self.kick(); setTimeout(function () { self.target = 1; }, 1600); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { self.visible = e[0].isIntersecting; self.kick(); }).observe(cv);
+    document.addEventListener('visibilitychange', function () { self.kick(); });
+    this.kick();
+  }
+
+  LightRings.prototype.setTheme = function (t) { this.theme = t; this.build(); this.draw(); };
+
+  LightRings.prototype.resize = function () {
+    var r = this.cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    if (!r.width || !r.height) return;
+    this.w = r.width; this.h = r.height; this.dpr = d;
+    this.cv.width = Math.round(r.width * d); this.cv.height = Math.round(r.height * d);
+    this.build(); this.draw();
+  };
+
+  LightRings.prototype.build = function () {
+    var w = this.w, h = this.h, R = rnd(11), light = this.theme === 'light';
+    this.cx = w * this.ocx; this.cy = h * this.ocy;
+    this.rmax = Math.max(w, h) * 1.15; this.tilt = this.mobile ? 0.3 : 0.17;
+    var n = this.mobile ? 2600 : 6000, B = light ? BANDS_LIGHT : BANDS, NB = 18;
+    // particles grouped into colour buckets (and front/back halves) so each frame is a few strokes
+    this.buckets = [];
+    for (var b = 0; b < NB; b++) this.buckets.push({ c: band(b / (NB - 1), B), p: [] });
+    for (var i = 0; i < n; i++) {
+      // more rings close in, a thinning field far out
+      var u = R(), t = 0.012 + Math.pow(u, 1.55) * 0.988;
+      var r = t * this.rmax, bi = Math.min(NB - 1, Math.round(Math.pow(t, 0.9) * (NB - 1) + (R() - 0.5) * 0.8));
+      var om = 0.05 + 0.32 / Math.sqrt(t * 14 + 0.2);            // inner rings turn faster
+      var len = Math.min(2.4, (this.mobile ? 60 : 110) / r * (0.5 + R() * 1.8));
+      if (t > 0.6 && R() < 0.55) len = 0.012;                      // outer field: dots
+      this.buckets[Math.max(0, Math.min(NB - 1, bi))].p.push({ r: r, a: R() * 6.283, om: om * (0.85 + R() * 0.3), len: len, w: t < 0.32 ? (R() < 0.3 ? 2 : 1) : (R() < 0.12 ? 2 : 1) });
+    }
+    this.halos = [];
+    for (i = 0; i < (this.mobile ? 50 : 90); i++) { var ht0 = 0.035 + Math.pow(R(), 1.3) * 0.8; this.halos.push({ r: ht0 * this.rmax, c: band(ht0, B) }); }
+    // the centrepiece: a rising chart of sparks, columns climbing left to right
+    var cols = 9, cw = Math.min(w, h * 1.6) * (this.mobile ? 0.06 : 0.036), base = this.cy - h * 0.01;
+    var S = light ? SPARK_LIGHT : SPARK;
+    this.sparks = []; this.cols = [];
+    for (var c = 0; c < cols; c++) {
+      var x = this.cx + (c - (cols - 1) / 2) * cw * 1.25;
+      var ht = h * (this.mobile ? 0.07 : 0.08) + h * (this.mobile ? 0.36 : 0.42) * Math.pow((c + 1) / cols, 1.3) * (0.85 + R() * 0.3);
+      this.cols.push({ x: x, top: base - ht });
+      var m = Math.round(ht * 1.1);
+      for (var k = 0; k < m; k++) {
+        var y = base - Math.pow(R(), 0.7) * ht, spread = cw * 0.42 * (0.5 + 0.5 * Math.pow(R(), 0.5));
+        this.sparks.push({ x: x + (R() - 0.5) * 2 * spread, y: y, s: 0.8 + R() * 1.7, c: S[R() < 0.5 ? 0 : 1 + Math.floor(R() * 4)], ph: R() * 6.283, f: 0.6 + R() * 2.2 });
+      }
+      // loose sparks drifting above each column
+      for (k = 0; k < 26; k++) this.sparks.push({ x: x + (R() - 0.5) * cw * 2.4, y: base - ht - R() * h * 0.12, s: 0.5 + R() * 1.1, c: S[Math.floor(R() * 5)], ph: R() * 6.283, f: 0.4 + R() * 1.6, up: 6 + R() * 14 });
+    }
+    // faint stars
+    this.stars = [];
+    for (i = 0; i < (this.mobile ? 60 : 140); i++) this.stars.push({ x: R() * w, y: R() * this.cy * 0.95, s: 0.4 + R() * 0.9, ph: R() * 6.283 });
+  };
+
+  LightRings.prototype.rings = function (front) {
+    var ctx = this.ctx, cx = this.cx, cy = this.cy, k = this.tilt, light = this.theme === 'light', t = this.t;
+    ctx.lineWidth = 0.7;
+    for (var hI = 0; hI < this.halos.length; hI++) {
+      var H = this.halos[hI], hc = H.c;
+      ctx.strokeStyle = 'rgba(' + hc[0] + ',' + hc[1] + ',' + hc[2] + ',' + (front ? 0.22 : 0.1) + ')';
+      ctx.beginPath(); ctx.ellipse(cx, cy, H.r, H.r * k, 0, front ? 0 : Math.PI, front ? Math.PI : 6.2832); ctx.stroke();
+    }
+    for (var b = 0; b < this.buckets.length; b++) {
+      var B = this.buckets[b], c = B.c;
+      // the near half of each ring is brighter, the far half recedes
+      ctx.strokeStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (front ? (light ? 0.75 : 0.85) : (light ? 0.35 : 0.42)) + ')';
+      for (var pass = 0; pass < 2; pass++) {
+        ctx.lineWidth = pass ? 1.7 : 0.8; ctx.beginPath();
+        for (var i = 0; i < B.p.length; i++) {
+          var p = B.p[i];
+          if ((p.w > 1.5) !== !!pass) continue;
+          var a1 = (p.a + p.om * t) % 6.2832, a0 = a1 - p.len;
+          // angles 0..PI are the near half (below the centre)
+          var mid = (a0 + a1) / 2, isFront = Math.sin(mid) > 0;
+          if (isFront !== front) continue;
+          ctx.moveTo(cx + p.r * Math.cos(a0), cy + p.r * k * Math.sin(a0));
+          ctx.ellipse(cx, cy, p.r, p.r * k, 0, a0, a1);
+        }
+        ctx.stroke();
+      }
+    }
+  };
+
+  LightRings.prototype.draw = function () {
+    var ctx = this.ctx, w = this.w, h = this.h, light = this.theme === 'light', t = this.t;
+    if (!w) return;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+    ctx.lineCap = 'round';
+    // stars
+    for (var i = 0; i < this.stars.length; i++) {
+      var s = this.stars[i], a = 0.25 + 0.25 * Math.sin(s.ph + t * 1.3);
+      ctx.fillStyle = light ? 'rgba(40,45,60,' + a * 0.6 + ')' : 'rgba(220,230,255,' + a + ')';
+      ctx.fillRect(s.x, s.y, s.s, s.s);
+    }
+    this.rings(false);
+    // glow under the chart
+    var g = ctx.createRadialGradient(this.cx, this.cy, 0, this.cx, this.cy, this.rmax * 0.12);
+    g.addColorStop(0, light ? 'rgba(255,170,80,0.45)' : 'rgba(255,245,225,0.95)'); g.addColorStop(0.35, light ? 'rgba(255,150,70,0.2)' : 'rgba(255,170,90,0.35)'); g.addColorStop(1, 'rgba(255,120,60,0)');
+    ctx.fillStyle = g; ctx.save(); ctx.translate(this.cx, this.cy); ctx.scale(1, this.tilt * 1.6); ctx.translate(-this.cx, -this.cy);
+    ctx.beginPath(); ctx.arc(this.cx, this.cy, this.rmax * 0.12, 0, 6.2832); ctx.fill(); ctx.restore();
+    // the chart of sparks
+    for (i = 0; i < this.sparks.length; i++) {
+      var p = this.sparks[i], tw = 0.45 + 0.55 * Math.sin(p.ph + t * p.f), y = p.y;
+      if (p.up) { y = p.y - ((t * p.up) % (h * 0.12)); tw *= 1 - ((t * p.up) % (h * 0.12)) / (h * 0.12); }
+      if (tw <= 0.02) continue;
+      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + tw.toFixed(2) + ')';
+      ctx.fillRect(p.x, y, p.s, p.s);
+    }
+    this.rings(true);
+    ctx.globalCompositeOperation = 'source-over';
+  };
+
+  LightRings.prototype.kick = function () {
+    if (this.reduce || this.running || !this.visible || document.hidden) return;
+    this.running = true; this.last = 0; requestAnimationFrame(this._frame);
+  };
+
+  LightRings.prototype.frame = function (ts) {
+    if (!this.visible || document.hidden) { this.running = false; return; }
+    var dt = this.last ? Math.min(0.05, (ts - this.last) / 1000) : 0.016;
+    // phones draw at about 30 fps to save battery
+    if (this.mobile && this.last && ts - this.last < 30) { requestAnimationFrame(this._frame); return; }
+    this.last = ts;
+    this.speed += (this.target - this.speed) * Math.min(1, dt * 2.5);
+    this.t += dt * this.speed;
+    this.draw();
+    requestAnimationFrame(this._frame);
+  };
+
+  window.LightRings = LightRings;
+})();
