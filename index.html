@@ -357,7 +357,7 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
   .gloss:hover, .chipbtn:hover, .wcard:hover, .pc:hover { transform: none; }
 }
 
-/* light rings: rings of light orbit a rising chart of sparks across the whole hero (drawn in code, hero/rings.js) */
+/* black hole: rings of light swirl round a dark centre across the whole hero (drawn in code, hero/rings.js) */
 .hero { position: relative; }
 .hero #city { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; touch-action: pan-y; }
 .hero .col { pointer-events: none; }
@@ -389,7 +389,7 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
 
 <main id="main">
   <section class="hero band" id="top">
-    <canvas id="city" role="img" aria-label="Rings of light orbiting a rising chart made of sparks"></canvas>
+    <canvas id="city" role="img" aria-label="A black hole drawn in light: a glowing disc of rings swirling round a dark centre"></canvas>
     <div class="col">
       <p class="who" aria-hidden="true"><b>&gt;</b> whoami</p>
       <h1 class="hello">Hey! I'm Rafay Khan <span class="pf"><img src="rafay.jpg" alt="Portrait of Rafay Khan" width="400" height="400"><i></i></span><br>I build AI enabled products that people trust with their <span class="nw">money<svg class="cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg></span></h1>
@@ -732,7 +732,7 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
     })();
   })();
 
-  // light rings: long-exposure rings of light orbit a rising chart of sparks; they spin up under the cursor (or a finger)
+  // black hole: rings of light swirl round a dark centre; they spin up under the cursor (or a finger)
   (function () {
     var cv = document.getElementById('city'); if (!cv || !cv.getContext) return;
     var root = document.documentElement, mq = window.matchMedia('(prefers-color-scheme: dark)');
