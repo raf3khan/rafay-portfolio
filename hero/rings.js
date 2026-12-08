@@ -7,8 +7,8 @@
 
   // colour by distance from the centre (0..1): warm core, red band, white band, blue field
   var BANDS = [
-    [0.00, [255, 236, 200]], [0.05, [255, 190, 110]], [0.09, [255, 120, 60]], [0.13, [240, 45, 35]],
-    [0.20, [225, 30, 40]], [0.24, [250, 245, 240]], [0.30, [235, 240, 255]], [0.34, [90, 140, 255]],
+    [0.00, [200, 170, 140]], [0.05, [230, 150, 90]], [0.09, [235, 105, 55]], [0.13, [240, 45, 35]],
+    [0.20, [225, 30, 40]], [0.24, [225, 222, 220]], [0.30, [210, 218, 240]], [0.34, [90, 140, 255]],
     [0.46, [60, 100, 230]], [0.62, [70, 90, 190]], [1.00, [60, 70, 150]]
   ];
   var BANDS_LIGHT = [
@@ -67,7 +67,7 @@
     for (var b = 0; b < NB; b++) this.buckets.push({ c: band(b / (NB - 1), B), p: [] });
     for (var i = 0; i < n; i++) {
       // more rings close in, a thinning field far out
-      var u = R(), t = 0.012 + Math.pow(u, 1.55) * 0.988;
+      var u = R(), t = 0.03 + Math.pow(u, 1.25) * 0.97;
       var r = t * this.rmax, bi = Math.min(NB - 1, Math.round(Math.pow(t, 0.9) * (NB - 1) + (R() - 0.5) * 0.8));
       var om = 0.05 + 0.32 / Math.sqrt(t * 14 + 0.2);            // inner rings turn faster
       var len = Math.min(2.4, (this.mobile ? 60 : 110) / r * (0.5 + R() * 1.8));
@@ -76,22 +76,42 @@
     }
     this.halos = [];
     for (i = 0; i < (this.mobile ? 50 : 90); i++) { var ht0 = 0.035 + Math.pow(R(), 1.3) * 0.8; this.halos.push({ r: ht0 * this.rmax, c: band(ht0, B) }); }
-    // the centrepiece: a rising chart of sparks, columns climbing left to right
-    var cols = 9, cw = Math.min(w, h * 1.6) * (this.mobile ? 0.06 : 0.036), base = this.cy - h * 0.01;
-    var S = light ? SPARK_LIGHT : SPARK;
-    this.sparks = []; this.cols = [];
-    for (var c = 0; c < cols; c++) {
-      var x = this.cx + (c - (cols - 1) / 2) * cw * 1.25;
-      var ht = h * (this.mobile ? 0.07 : 0.08) + h * (this.mobile ? 0.36 : 0.42) * Math.pow((c + 1) / cols, 1.3) * (0.85 + R() * 0.3);
-      this.cols.push({ x: x, top: base - ht });
-      var m = Math.round(ht * 1.1);
+    // the centrepiece: a tree of sparks, grown from a seeded branching pattern
+    var S = light ? SPARK_LIGHT : SPARK, sc = Math.min(w, h * 1.7) * (this.mobile ? 0.85 : 0.62), base = this.cy;
+    this.sparks = [];
+    var self = this;
+    function sp(x, y, size, ci, f) { self.sparks.push({ x: x, y: y, s: size, c: S[ci], ph: R() * 6.283, f: f || 0.5 + R() * 2 }); }
+    function branch(x, y, ang, len, depth) {
+      var x2 = x + Math.cos(ang) * len, y2 = y - Math.sin(ang) * len * 0.95;
+      var m = Math.max(4, Math.round(len / 1.6 * (depth < 2 ? 3.2 : 1.2)));
       for (var k = 0; k < m; k++) {
-        var y = base - Math.pow(R(), 0.7) * ht, spread = cw * 0.42 * (0.5 + 0.5 * Math.pow(R(), 0.5));
-        this.sparks.push({ x: x + (R() - 0.5) * 2 * spread, y: y, s: 0.8 + R() * 1.7, c: S[R() < 0.5 ? 0 : 1 + Math.floor(R() * 4)], ph: R() * 6.283, f: 0.6 + R() * 2.2 });
+        var q = R(), jit = (depth === 0 ? 0.045 : depth === 1 ? 0.025 : 0.012) * sc;
+        sp(x + (x2 - x) * q + (R() - 0.5) * jit, y + (y2 - y) * q + (R() - 0.5) * jit * 0.6, 0.7 + R() * 1.2, R() < 0.6 ? 0 : (R() < 0.5 ? 3 : 4));
       }
-      // loose sparks drifting above each column
-      for (k = 0; k < 26; k++) this.sparks.push({ x: x + (R() - 0.5) * cw * 2.4, y: base - ht - R() * h * 0.12, s: 0.5 + R() * 1.1, c: S[Math.floor(R() * 5)], ph: R() * 6.283, f: 0.4 + R() * 1.6, up: 6 + R() * 14 });
+      // inner foliage along the upper limbs fills the crown
+      if (depth >= 2) for (k = 0; k < (depth === 2 ? 40 : 9) * (self.mobile ? 0.7 : 1); k++) { var r0 = sc * (depth === 2 ? 0.1 : 0.05) * Math.sqrt(R()), t0 = R() * 6.283; sp(x2 + Math.cos(t0) * r0 * 1.5, y2 + Math.sin(t0) * r0 * 0.8, 0.6 + R() * 1.5, Math.floor(R() * 5));
+      }
+      if (depth >= (self.mobile ? 5 : 6) || len < sc * 0.02) {
+        // a puff of leaves at each tip: warm, white, blue and a little green
+        var n = self.mobile ? 28 : 38, rad = sc * 0.05;
+        for (k = 0; k < n; k++) {
+          var r = rad * Math.sqrt(R()), th = R() * 6.283;
+          sp(x2 + Math.cos(th) * r * 1.4, y2 + Math.sin(th) * r * 0.75, 0.6 + R() * 1.8, Math.floor(R() * 5));
+        }
+        return;
+      }
+      var kids = depth < 1 ? 3 : 2 + (R() < 0.45 ? 1 : 0);
+      for (var c = 0; c < kids; c++) {
+        var spread = (depth === 0 ? 1.15 : 0.95) * ((c + 0.5) / kids - 0.5) * 2;
+        // branches lean outward, so the crown spreads wide like an oak
+        var na = ang + spread * 0.7 + (R() - 0.5) * 0.3, lean = (na - Math.PI / 2) * 0.2;
+        na = Math.max(0.06 * Math.PI, Math.min(0.94 * Math.PI, na + lean));
+        branch(x2, y2, na, len * (0.68 + R() * 0.16), depth + 1);
+      }
     }
+    branch(this.cx, base, Math.PI / 2, sc * 0.17, 0);
+    // drifting motes above the crown
+    for (var k2 = 0; k2 < (this.mobile ? 50 : 110); k2++) this.sparks.push({ x: this.cx + (R() - 0.5) * sc * 0.9, y: base - sc * (0.35 + R() * 0.35), s: 0.5 + R(), c: S[Math.floor(R() * 5)], ph: R() * 6.283, f: 0.4 + R() * 1.4, up: 4 + R() * 10 });
     // faint stars
     this.stars = [];
     for (i = 0; i < (this.mobile ? 60 : 140); i++) this.stars.push({ x: R() * w, y: R() * this.cy * 0.95, s: 0.4 + R() * 0.9, ph: R() * 6.283 });
@@ -106,9 +126,9 @@
       ctx.beginPath(); ctx.ellipse(cx, cy, H.r, H.r * k, 0, front ? 0 : Math.PI, front ? Math.PI : 6.2832); ctx.stroke();
     }
     for (var b = 0; b < this.buckets.length; b++) {
-      var B = this.buckets[b], c = B.c;
+      var B = this.buckets[b], c = B.c, dim = b < 6 ? 0.2 + b * 0.12 : 1;
       // the near half of each ring is brighter, the far half recedes
-      ctx.strokeStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (front ? (light ? 0.75 : 0.85) : (light ? 0.35 : 0.42)) + ')';
+      ctx.strokeStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + ((front ? (light ? 0.75 : 0.85) : (light ? 0.35 : 0.42)) * dim).toFixed(3) + ')';
       for (var pass = 0; pass < 2; pass++) {
         ctx.lineWidth = pass ? 1.7 : 0.8; ctx.beginPath();
         for (var i = 0; i < B.p.length; i++) {
@@ -142,7 +162,7 @@
     this.rings(false);
     // glow under the chart
     var g = ctx.createRadialGradient(this.cx, this.cy, 0, this.cx, this.cy, this.rmax * 0.12);
-    g.addColorStop(0, light ? 'rgba(255,170,80,0.45)' : 'rgba(255,245,225,0.95)'); g.addColorStop(0.35, light ? 'rgba(255,150,70,0.2)' : 'rgba(255,170,90,0.35)'); g.addColorStop(1, 'rgba(255,120,60,0)');
+    g.addColorStop(0, light ? 'rgba(255,170,80,0.18)' : 'rgba(255,190,130,0.22)'); g.addColorStop(0.5, light ? 'rgba(255,150,70,0.08)' : 'rgba(255,150,80,0.1)'); g.addColorStop(1, 'rgba(255,120,60,0)');
     ctx.fillStyle = g; ctx.save(); ctx.translate(this.cx, this.cy); ctx.scale(1, this.tilt * 1.6); ctx.translate(-this.cx, -this.cy);
     ctx.beginPath(); ctx.arc(this.cx, this.cy, this.rmax * 0.12, 0, 6.2832); ctx.fill(); ctx.restore();
     // the chart of sparks

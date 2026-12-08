@@ -741,7 +741,7 @@ a.lab:hover .go .ico { transform: translate(2px, -2px); }
     function start() {
       if (!window.LightRings) return;
       var mob = innerWidth <= 860;
-      var lr = new LightRings(cv, { theme: theme(), reduce: reduce, mobile: mob, cx: mob ? 0.5 : 0.7, cy: mob ? 0.74 : 0.76 });
+      var lr = new LightRings(cv, { theme: theme(), reduce: reduce, mobile: mob, cx: mob ? 0.5 : 0.7, cy: mob ? 0.8 : 0.76 });
       function re() { lr.setTheme(theme()); }
       if (mq.addEventListener) mq.addEventListener('change', re);
       new MutationObserver(re).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
