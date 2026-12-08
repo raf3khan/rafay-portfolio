@@ -74,7 +74,7 @@
     for (var b = 0; b < NB; b++) this.buckets.push({ c: band(b / (NB - 1), B), p: [] });
     for (var i = 0; i < n; i++) {
       // more rings close in, a thinning field far out
-      var u = R(), t = 0.03 + Math.pow(u, 1.25) * 0.97;
+      var u = R(), t0 = this.mobile ? 0.034 : 0.027, t = t0 + Math.pow(u, 1.25) * (1 - t0);
       var r = t * this.rmax, bi = Math.min(NB - 1, Math.round(Math.pow(t, 0.9) * (NB - 1) + (R() - 0.5) * 0.8));
       var om = 0.05 + 0.32 / Math.sqrt(t * 14 + 0.2);            // inner rings turn faster
       var len = Math.min(2.4, (this.mobile ? 60 : 110) / r * (0.5 + R() * 1.8));
@@ -84,7 +84,7 @@
     this.halos = [];
     for (i = 0; i < (this.mobile ? 35 : 60); i++) { var ht0 = 0.035 + Math.pow(R(), 1.3) * 0.8; this.halos.push({ r: ht0 * this.rmax, c: band(ht0, B) }); }
     // the black hole: its shadow, and the inner disc light bent up over the top of it
-    this.hole = this.rmax * (this.mobile ? 0.04 : 0.03);
+    this.hole = this.rmax * (this.mobile ? 0.024 : 0.019);
     this.lens = [];
     for (i = 0; i < (this.mobile ? 260 : 420); i++) {
       var q = Math.pow(R(), 1.4);
@@ -154,7 +154,7 @@
     ctx.fillStyle = g; ctx.save(); ctx.translate(this.cx, this.cy); ctx.scale(1, this.tilt * 1.6); ctx.translate(-this.cx, -this.cy);
     ctx.beginPath(); ctx.arc(this.cx, this.cy, this.rmax * 0.12, 0, 6.2832); ctx.fill(); ctx.restore();
     // light from the far side of the disc, bent over the top of the hole
-    var hx = this.cx, hy = this.cy - this.hole * 0.35, H0 = this.hole;
+    var hx = this.cx, hy = this.cy - this.hole * 0.15, H0 = this.hole;
     for (var i = 0; i < this.lens.length; i++) {
       var p = this.lens[i], a1 = (p.a - p.om * t) % 6.2832, a0 = a1 - p.len;
       // the arc reads brightest across the top and fades down the sides
