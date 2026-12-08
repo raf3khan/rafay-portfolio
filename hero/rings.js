@@ -23,7 +23,7 @@
     }
     return B[B.length - 1][1];
   }
-  var SPARK = [[255, 255, 255], [255, 200, 120], [255, 110, 70], [140, 180, 255], [120, 230, 160]];
+  var SPARK = [[205, 210, 220], [230, 170, 100], [230, 95, 60], [110, 150, 230], [100, 200, 140]];
   var SPARK_LIGHT = [[30, 35, 50], [200, 110, 20], [205, 50, 35], [40, 90, 210], [20, 150, 80]];
 
   function LightRings(cv, o) {
@@ -167,7 +167,7 @@
     ctx.beginPath(); ctx.arc(this.cx, this.cy, this.rmax * 0.12, 0, 6.2832); ctx.fill(); ctx.restore();
     // the chart of sparks
     for (i = 0; i < this.sparks.length; i++) {
-      var p = this.sparks[i], tw = 0.45 + 0.55 * Math.sin(p.ph + t * p.f), y = p.y;
+      var p = this.sparks[i], tw = (0.45 + 0.55 * Math.sin(p.ph + t * p.f)) * (light ? 1 : 0.55), y = p.y;
       if (p.up) { y = p.y - ((t * p.up) % (h * 0.12)); tw *= 1 - ((t * p.up) % (h * 0.12)) / (h * 0.12); }
       if (tw <= 0.02) continue;
       ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + tw.toFixed(2) + ')';
