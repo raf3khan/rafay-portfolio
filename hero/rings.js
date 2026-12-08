@@ -84,7 +84,7 @@
     this.halos = [];
     for (i = 0; i < (this.mobile ? 35 : 60); i++) { var ht0 = 0.035 + Math.pow(R(), 1.3) * 0.8; this.halos.push({ r: ht0 * this.rmax, c: band(ht0, B) }); }
     // the black hole: its shadow, and the inner disc light bent up over the top of it
-    this.hole = this.rmax * (this.mobile ? 0.06 : 0.045);
+    this.hole = this.rmax * (this.mobile ? 0.04 : 0.03);
     this.lens = [];
     for (i = 0; i < (this.mobile ? 260 : 420); i++) {
       var q = Math.pow(R(), 1.4);
