@@ -46,12 +46,13 @@
     cv.addEventListener('pointerdown', function () { self.target = 3.2; self.kick(); setTimeout(function () { self.target = 1; }, 1600); });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { self.visible = e[0].isIntersecting; self.kick(); }).observe(cv);
     document.addEventListener('visibilitychange', function () { self.kick(); });
-    // the first frame is drawn at once; the motion starts on the visitor's first move, scroll or key
-    // (or after a few seconds), so loading the page never competes with the animation
+    // computers and newer phones start moving at once; slow phones (few cores, little memory) and
+    // data saver keep the first frame still until the visitor's first move, scroll, tap or key
     this.armed = false;
     function arm() { if (self.armed) return; self.armed = true; ['pointermove', 'scroll', 'touchstart', 'keydown'].forEach(function (e) { removeEventListener(e, arm); }); self.kick(); }
     ['pointermove', 'scroll', 'touchstart', 'keydown'].forEach(function (e) { addEventListener(e, arm, { passive: true }); });
-    setTimeout(arm, 6000);
+    var nav = navigator, slow = (nav.connection && nav.connection.saveData) || (nav.deviceMemory && nav.deviceMemory < 4) || (nav.hardwareConcurrency && nav.hardwareConcurrency < 4);
+    if (!slow) arm();
   }
 
   LightRings.prototype.setTheme = function (t) { this.theme = t; if (this.w) { this.build(); this.draw(); } };
