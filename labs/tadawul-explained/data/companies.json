@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-13",
   "source": "Prices and ratios from StockAnalysis (delayed quotes). Announcements from company filings as listed by StockAnalysis and Argaam. Plain-language summaries written with AI from these figures and checked by hand.",
   "sourceAr": "الأسعار والنسب من موقع StockAnalysis (أسعار متأخرة). الإعلانات من إفصاحات الشركات كما يعرضها StockAnalysis وأرقام. الملخصات المبسطة مكتوبة بالذكاء الاصطناعي من هذه الأرقام ومراجعة يدويًا.",
   "companies": [
@@ -311,6 +311,16 @@
       ],
       "events": [
         {
+          "date": "2026-12-10",
+          "kind": "deal",
+          "title": "Financing secured for Kuwait power and water plant",
+          "titleAr": "إتمام تمويل محطة كهرباء ومياه في الكويت",
+          "plain": "ACWA Power and its partner Gulf Investment Corp secured USD 3.66 billion in loans for the Az-Zour North 2 and 3 plant in Kuwait. It is planned to make over 2,700 MW of power and desalinated water, and to start running in late 2029.",
+          "plainAr": "حصلت أكوا باور وشريكتها مؤسسة الخليج للاستثمار على قروض بقيمة 3.66 مليار دولار لمحطة الزور الشمالية 2 و3 في الكويت. من المخطط أن تنتج أكثر من 2,700 ميغاواط من الكهرباء إضافة إلى المياه المحلاة، وأن تبدأ التشغيل في أواخر 2029.",
+          "src": "Arab News",
+          "url": "https://www.arabnews.pk/business/acwa-secures-366bn-financing-for-kuwait-power-water-project-3009588"
+        },
+        {
           "date": "2026-11",
           "kind": "results",
           "title": "Q3 2026 results released",
@@ -343,12 +353,12 @@
         "معادن"
       ],
       "sector": "Materials",
-      "asOf": "2026-11-26",
-      "price": 55.7,
+      "asOf": "2026-12-10",
+      "price": 58.1,
       "low52": 52.1,
       "high52": 79.9,
-      "marketCap": 216.22,
-      "pe": 30.18,
+      "marketCap": 225.53,
+      "pe": 31.48,
       "dps": null,
       "yield": null,
       "netIncome": 7.16,
