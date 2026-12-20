@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "source": "Prices and ratios from StockAnalysis (delayed quotes). Announcements from company filings as listed by StockAnalysis and Argaam. Plain-language summaries written with AI from these figures and checked by hand.",
   "sourceAr": "الأسعار والنسب من موقع StockAnalysis (أسعار متأخرة). الإعلانات من إفصاحات الشركات كما يعرضها StockAnalysis وأرقام. الملخصات المبسطة مكتوبة بالذكاء الاصطناعي من هذه الأرقام ومراجعة يدويًا.",
   "companies": [
@@ -291,23 +291,23 @@
         "اكوا"
       ],
       "sector": "Utilities",
-      "asOf": "2026-11-26",
-      "price": 159.0,
+      "asOf": "2026-12-10",
+      "price": 173.0,
       "low52": 141.0,
       "high52": 206.9,
-      "marketCap": 121.83,
-      "pe": 65.22,
+      "marketCap": 132.56,
+      "pe": 70.97,
       "dps": 0.46,
-      "yield": 0.29,
+      "yield": 0.27,
       "netIncome": 1.86,
       "niChange": 4.4,
       "summary": [
         "ACWA Power builds and runs power plants, water desalination plants and green hydrogen projects in Saudi Arabia and across the Middle East, Asia and Africa.",
-        "Investors pay about 65 riyals for every riyal of yearly profit, which means they are betting on a lot of future growth. The price is about 23% below its high of the past year and pays almost no dividend."
+        "Investors pay about 71 riyals for every riyal of yearly profit, which means they are betting on a lot of future growth. The price is about 16% below its high of the past year and pays almost no dividend."
       ],
       "summaryAr": [
         "أكوا باور تبني وتشغّل محطات الكهرباء وتحلية المياه ومشاريع الهيدروجين الأخضر في المملكة والشرق الأوسط وآسيا وأفريقيا.",
-        "يدفع المستثمرون نحو 65 ريالًا مقابل كل ريال من الربح السنوي، أي أنهم يراهنون على نمو كبير مستقبلًا. السعر أقل بنحو 23% من أعلى مستوى له خلال العام، والتوزيعات شبه معدومة."
+        "يدفع المستثمرون نحو 71 ريالًا مقابل كل ريال من الربح السنوي، أي أنهم يراهنون على نمو كبير مستقبلًا. السعر أقل بنحو 16% من أعلى مستوى له خلال العام، والتوزيعات شبه معدومة."
       ],
       "events": [
         {
