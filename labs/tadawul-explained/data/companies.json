@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-27",
   "source": "Prices and ratios from StockAnalysis (delayed quotes). Announcements from company filings as listed by StockAnalysis and Argaam. Plain-language summaries written with AI from these figures and checked by hand.",
   "sourceAr": "الأسعار والنسب من موقع StockAnalysis (أسعار متأخرة). الإعلانات من إفصاحات الشركات كما يعرضها StockAnalysis وأرقام. الملخصات المبسطة مكتوبة بالذكاء الاصطناعي من هذه الأرقام ومراجعة يدويًا.",
   "companies": [
@@ -12,14 +12,14 @@
         "saudi arabian oil"
       ],
       "sector": "Energy",
-      "asOf": "2026-11-26",
-      "price": 26.38,
+      "asOf": "2026-12-24",
+      "price": 26.28,
       "low52": 23.29,
       "high52": 27.96,
-      "marketCap": 6380,
-      "pe": 14.19,
+      "marketCap": 6360,
+      "pe": 14.14,
       "dps": 1.36,
-      "yield": 5.15,
+      "yield": 5.16,
       "netIncome": 448.49,
       "niChange": 22.8,
       "summary": [
@@ -31,6 +31,16 @@
         "يتحرك سعر السهم غالبًا مع أسعار النفط، وهو حاليًا في الجزء الأعلى من نطاقه خلال العام الماضي. يملكه أغلب المستثمرين من أجل التوزيعات: نحو 5.1% سنويًا بهذا السعر، تُدفع كل ربع سنة."
       ],
       "events": [
+        {
+          "date": "2027-03-02",
+          "kind": "upcoming",
+          "title": "Full-year 2026 results due",
+          "titleAr": "موعد نتائج العام الكامل 2026",
+          "plain": "Aramco is scheduled to report its results for the full year 2026 and the fourth quarter on 2 March 2027. Companies often announce the next dividend with these results.",
+          "plainAr": "من المقرر أن تعلن أرامكو نتائج العام الكامل 2026 والربع الرابع في 2 مارس 2027. كثيرًا ما تعلن الشركات التوزيعات القادمة مع هذه النتائج.",
+          "src": "StockAnalysis",
+          "url": "https://stockanalysis.com/quote/tadawul/2222/"
+        },
         {
           "date": "2026-11",
           "kind": "results",
@@ -64,23 +74,23 @@
         "الراجحي"
       ],
       "sector": "Banks",
-      "asOf": "2026-12-03",
-      "price": 61.75,
+      "asOf": "2026-12-24",
+      "price": 58.95,
       "low52": 57.65,
       "high52": 73.4,
-      "marketCap": 370.5,
-      "pe": 14.45,
+      "marketCap": 353.7,
+      "pe": 13.8,
       "dps": 3.01,
-      "yield": 4.87,
+      "yield": 5.11,
       "netIncome": 25.64,
       "niChange": 13.8,
       "summary": [
         "Al Rajhi is one of the world's largest Islamic banks, with millions of individual customers across Saudi Arabia. Most of its income comes from home and personal financing.",
-        "Profit over the last twelve months was up about 14% on the year before. The share price is in the lower third of its range for the past year, and the dividend is about 4.9% a year."
+        "Profit over the last twelve months was up about 14% on the year before. The share price is in the lower third of its range for the past year, and the dividend is about 5.1% a year."
       ],
       "summaryAr": [
         "مصرف الراجحي من أكبر المصارف الإسلامية في العالم، ولديه ملايين العملاء الأفراد في المملكة. يأتي أغلب دخله من التمويل العقاري والشخصي.",
-        "ارتفع الربح في آخر اثني عشر شهرًا بنحو 14% عن العام السابق. سعر السهم في الثلث الأدنى من نطاقه خلال العام الماضي، وعائد التوزيعات نحو 4.9% سنويًا."
+        "ارتفع الربح في آخر اثني عشر شهرًا بنحو 14% عن العام السابق. سعر السهم في الثلث الأدنى من نطاقه خلال العام الماضي، وعائد التوزيعات نحو 5.1% سنويًا."
       ],
       "events": [
         {
@@ -106,14 +116,14 @@
         "اس تي سي"
       ],
       "sector": "Telecom",
-      "asOf": "2026-11-26",
-      "price": 40.58,
+      "asOf": "2026-12-24",
+      "price": 40.94,
       "low52": 39.86,
       "high52": 45.1,
-      "marketCap": 202.27,
-      "pe": 14.29,
+      "marketCap": 204.06,
+      "pe": 14.42,
       "dps": 2.2,
-      "yield": 5.42,
+      "yield": 5.37,
       "netIncome": 14.17,
       "niChange": -43.4,
       "summary": [
@@ -125,6 +135,16 @@
         "تنمو الإيرادات ببطء، لكن الربح في آخر اثني عشر شهرًا انخفض نحو 43% عن العام السابق. انخفاض بهذا الحجم يأتي غالبًا من بند استثنائي في العام السابق، لذا اقرأ إعلان النتائج قبل الحكم. عائد التوزيعات نحو 5.4% سنويًا."
       ],
       "events": [
+        {
+          "date": "2027-02-21",
+          "kind": "upcoming",
+          "title": "Full-year 2026 results due",
+          "titleAr": "موعد نتائج العام الكامل 2026",
+          "plain": "stc is scheduled to report its results for the full year 2026 and the fourth quarter on 21 February 2027.",
+          "plainAr": "من المقرر أن تعلن إس تي سي نتائج العام الكامل 2026 والربع الرابع في 21 فبراير 2027.",
+          "src": "StockAnalysis",
+          "url": "https://stockanalysis.com/quote/tadawul/7010/"
+        },
         {
           "date": "2026-10-28",
           "kind": "results",
@@ -154,16 +174,6 @@
           "plainAr": "نشرت الشركة نتائج الفترة من أبريل إلى يونيو مع عرض للمستثمرين.",
           "src": "StockAnalysis",
           "url": "https://stockanalysis.com/quote/tadawul/7010/"
-        },
-        {
-          "date": "2026-02",
-          "kind": "deal",
-          "title": "Data centre partnership with Humain",
-          "titleAr": "شراكة مراكز بيانات مع هيوماين",
-          "plain": "stc teamed up with Humain, the Saudi AI company, to build more data centre capacity. This is part of its push to grow beyond phone and internet plans.",
-          "plainAr": "تعاونت إس تي سي مع هيوماين، شركة الذكاء الاصطناعي السعودية، لبناء سعة إضافية في مراكز البيانات، ضمن توجهها للنمو خارج باقات الجوال والإنترنت.",
-          "src": "GuruFocus",
-          "url": "https://stockanalysis.com/quote/tadawul/7010/"
         }
       ]
     },
@@ -177,14 +187,14 @@
         "سابك"
       ],
       "sector": "Materials",
-      "asOf": "2026-11-26",
-      "price": 48.0,
+      "asOf": "2026-12-24",
+      "price": 48.38,
       "low52": 42.64,
       "high52": 62.5,
-      "marketCap": 144.0,
+      "marketCap": 145.14,
       "pe": null,
       "dps": 2.2,
-      "yield": 4.58,
+      "yield": 4.55,
       "netIncome": -21.26,
       "niChange": null,
       "summary": [
@@ -240,14 +250,14 @@
         "الاهلي"
       ],
       "sector": "Banks",
-      "asOf": "2026-11-26",
-      "price": 36.6,
+      "asOf": "2026-12-24",
+      "price": 36.08,
       "low52": 33.72,
       "high52": 45.24,
-      "marketCap": 217.22,
-      "pe": 8.78,
+      "marketCap": 214.13,
+      "pe": 8.65,
       "dps": 2.3,
-      "yield": 6.28,
+      "yield": 6.38,
       "netIncome": 24.79,
       "niChange": 6.9,
       "summary": [
@@ -291,25 +301,35 @@
         "اكوا"
       ],
       "sector": "Utilities",
-      "asOf": "2026-12-10",
-      "price": 173.0,
+      "asOf": "2026-12-24",
+      "price": 168.1,
       "low52": 141.0,
       "high52": 206.9,
-      "marketCap": 132.56,
-      "pe": 70.97,
+      "marketCap": 128.8,
+      "pe": 68.96,
       "dps": 0.46,
       "yield": 0.27,
       "netIncome": 1.86,
       "niChange": 4.4,
       "summary": [
         "ACWA Power builds and runs power plants, water desalination plants and green hydrogen projects in Saudi Arabia and across the Middle East, Asia and Africa.",
-        "Investors pay about 71 riyals for every riyal of yearly profit, which means they are betting on a lot of future growth. The price is about 16% below its high of the past year and pays almost no dividend."
+        "Investors pay about 69 riyals for every riyal of yearly profit, which means they are betting on a lot of future growth. The price is about 19% below its high of the past year and pays almost no dividend."
       ],
       "summaryAr": [
         "أكوا باور تبني وتشغّل محطات الكهرباء وتحلية المياه ومشاريع الهيدروجين الأخضر في المملكة والشرق الأوسط وآسيا وأفريقيا.",
-        "يدفع المستثمرون نحو 71 ريالًا مقابل كل ريال من الربح السنوي، أي أنهم يراهنون على نمو كبير مستقبلًا. السعر أقل بنحو 16% من أعلى مستوى له خلال العام، والتوزيعات شبه معدومة."
+        "يدفع المستثمرون نحو 69 ريالًا مقابل كل ريال من الربح السنوي، أي أنهم يراهنون على نمو كبير مستقبلًا. السعر أقل بنحو 19% من أعلى مستوى له خلال العام، والتوزيعات شبه معدومة."
       ],
       "events": [
+        {
+          "date": "2026-12-20",
+          "kind": "deal",
+          "title": "Financing closed for Sharjah desalination plant",
+          "titleAr": "إتمام تمويل محطة تحلية في الشارقة",
+          "plain": "The company behind the Al Hamriyah water plant in Sharjah, UAE, secured about SAR 1.9 billion in 28-year loans to build it. ACWA Power owns 28.41% of the project, which is planned to make 410,000 cubic metres of water a day from 2030.",
+          "plainAr": "حصلت الشركة المالكة لمحطة مياه الحمرية في الشارقة بالإمارات على قروض بنحو 1.9 مليار ريال لمدة 28 عامًا لبنائها. تملك أكوا باور 28.41% من المشروع، ومن المخطط أن ينتج 410,000 متر مكعب من المياه يوميًا بدءًا من 2030.",
+          "src": "Argaam",
+          "url": "https://www.argaam.com/en/article/articledetail/id/1962257"
+        },
         {
           "date": "2026-12-10",
           "kind": "deal",
@@ -353,12 +373,12 @@
         "معادن"
       ],
       "sector": "Materials",
-      "asOf": "2026-12-10",
-      "price": 58.1,
+      "asOf": "2026-12-24",
+      "price": 55.5,
       "low52": 52.1,
       "high52": 79.9,
-      "marketCap": 225.53,
-      "pe": 31.48,
+      "marketCap": 215.44,
+      "pe": 30.07,
       "dps": null,
       "yield": null,
       "netIncome": 7.16,
@@ -414,23 +434,23 @@
         "المراعي"
       ],
       "sector": "Food",
-      "asOf": "2026-11-26",
-      "price": 41.04,
+      "asOf": "2026-12-24",
+      "price": 40.3,
       "low52": 38.18,
       "high52": 49.94,
-      "marketCap": 41.04,
-      "pe": 16.68,
+      "marketCap": 40.3,
+      "pe": 16.38,
       "dps": 1.15,
-      "yield": 2.8,
+      "yield": 2.85,
       "netIncome": 2.45,
       "niChange": 1.2,
       "summary": [
         "Almarai is the Gulf's biggest food company. It makes milk, laban, juice, cheese, bread and poultry and sells them across the region.",
-        "This is a steady business: revenue grew about 9% over the last twelve months while profit was roughly flat. The dividend is modest at about 2.8%, and the shares trade at about 17 times yearly profit."
+        "This is a steady business: revenue grew about 9% over the last twelve months while profit was roughly flat. The dividend is modest at about 2.8%, and the shares trade at about 16 times yearly profit."
       ],
       "summaryAr": [
         "المراعي أكبر شركة أغذية في الخليج. تنتج الحليب واللبن والعصير والأجبان والمخبوزات والدواجن وتبيعها في المنطقة.",
-        "نشاطها مستقر: نمت الإيرادات نحو 9% في آخر اثني عشر شهرًا بينما بقي الربح شبه ثابت. عائد التوزيعات متواضع عند نحو 2.8%، ويتداول السهم عند نحو 17 ضعف الربح السنوي."
+        "نشاطها مستقر: نمت الإيرادات نحو 9% في آخر اثني عشر شهرًا بينما بقي الربح شبه ثابت. عائد التوزيعات متواضع عند نحو 2.8%، ويتداول السهم عند نحو 16 ضعف الربح السنوي."
       ],
       "events": [
         {
